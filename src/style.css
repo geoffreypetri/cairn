@@ -70,3 +70,7 @@ button {
   color: var(--accent);
   outline: none;
 }
+
+.editor {
+  height: 100%;
+}
