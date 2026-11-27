@@ -18,7 +18,7 @@ const theme = EditorView.theme({
     caretColor: 'var(--accent)',
   },
   '.cm-line': { padding: '0' },
-  '.cm-cursor, .cm-dropCursor': { borderLeft: '2px solid var(--accent)' },
+  '.cm-cursor, .cm-dropCursor': { borderLeft: '2px solid var(--accent)', borderRadius: '1px' },
   '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection':
     { backgroundColor: 'var(--selection)' },
 });

@@ -1,27 +1,31 @@
 :root {
-  --bg: #ffffff;
-  --text: #3a3a3a;
-  --strong: #141414;
-  --syntax: #c4c4c4;
-  --muted: #9a9a9a;
-  --code-bg: #f3f3f3;
+  --bg: #fbfaf7;
+  --text: #3d3a36;
+  --strong: #23211e;
+  --syntax: #c9c3ba;
+  --muted: #9c968e;
+  --code-bg: #f2efe9;
   --accent: #2b59c3;
-  --selection: rgba(43, 89, 195, 0.18);
+  --accent-soft: rgba(43, 89, 195, 0.08);
+  --selection: rgba(43, 89, 195, 0.14);
   --menu-bg: #ffffff;
-  --menu-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --menu-shadow: 0 6px 24px rgba(60, 50, 40, 0.08), 0 1px 3px rgba(60, 50, 40, 0.05);
+  --separator: #ece8e1;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121212;
-    --text: #cfcfcf;
-    --strong: #ececec;
-    --syntax: #555555;
-    --muted: #7a7a7a;
-    --code-bg: #1e1e1e;
-    --selection: rgba(43, 89, 195, 0.35);
-    --menu-bg: #1a1a1a;
-    --menu-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    --bg: #171615;
+    --text: #d3cfc8;
+    --strong: #efebe4;
+    --syntax: #57534d;
+    --muted: #85807a;
+    --code-bg: #23211f;
+    --accent-soft: rgba(110, 145, 230, 0.12);
+    --selection: rgba(80, 120, 220, 0.3);
+    --menu-bg: #211f1d;
+    --menu-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    --separator: #2e2b28;
   }
 }
 
@@ -38,6 +42,7 @@ body {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 15px;
   line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
 }
 
 #app {
@@ -62,17 +67,24 @@ button {
   justify-content: center;
 }
 
+.center p {
+  color: var(--muted);
+}
+
 .link {
   background: none;
   border: none;
-  padding: 0;
+  border-radius: 8px;
+  padding: 6px 14px;
   cursor: pointer;
   color: var(--text);
+  transition: color 120ms, background-color 120ms;
 }
 
 .link:hover,
 .link:focus-visible {
   color: var(--accent);
+  background: var(--accent-soft);
   outline: none;
 }
 
@@ -92,47 +104,56 @@ button {
 .picker-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
+  margin: -3px 0 0 -8px;
+  padding: 3px 8px;
   background: var(--bg);
   border: none;
-  padding: 0;
+  border-radius: 7px;
   cursor: pointer;
   color: var(--muted);
+  transition: color 120ms, background-color 120ms;
 }
 
 .picker-toggle:hover,
-.picker-toggle:focus-visible {
+.picker-toggle:focus-visible,
+.picker-toggle[aria-expanded='true'] {
   color: var(--accent);
+  background: var(--accent-soft);
   outline: none;
 }
 
 .picker-menu {
   width: 280px;
-  margin: 8px 0 0;
-  padding: 6px 0;
+  margin: 6px 0 0 -8px;
+  padding: 6px;
   list-style: none;
   background: var(--menu-bg);
   box-shadow: var(--menu-shadow);
-  border-radius: 4px;
+  border-radius: 12px;
 }
 
 .picker-item {
   display: flex;
   align-items: center;
-  padding: 3px 12px;
+  padding: 4px 8px;
+  border-radius: 7px;
   cursor: pointer;
   color: var(--text);
   outline: none;
+  transition: color 120ms, background-color 120ms;
 }
 
 .picker-item:hover,
 .picker-item:focus {
   color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .picker-check {
-  width: 18px;
+  width: 20px;
   flex: none;
+  color: var(--accent);
 }
 
 .picker-name {
@@ -144,9 +165,15 @@ button {
 
 .picker-remove {
   visibility: hidden;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: none;
-  padding: 0 0 0 8px;
+  border-radius: 5px;
+  padding: 0;
   cursor: pointer;
   color: var(--muted);
 }
@@ -157,11 +184,11 @@ button {
 
 .picker-remove:hover {
   color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .picker-separator {
   height: 1px;
-  margin: 6px 12px;
-  background: var(--syntax);
-  opacity: 0.5;
+  margin: 6px 8px;
+  background: var(--separator);
 }
