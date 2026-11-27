@@ -74,3 +74,89 @@ button {
 .editor {
   height: 100%;
 }
+
+.picker {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  z-index: 10;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.picker-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.picker-toggle:hover,
+.picker-toggle:focus-visible {
+  color: var(--accent);
+  outline: none;
+}
+
+.picker-menu {
+  width: 280px;
+  margin: 8px 0 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--menu-bg);
+  box-shadow: var(--menu-shadow);
+  border-radius: 4px;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  padding: 3px 12px;
+  cursor: pointer;
+  color: var(--text);
+  outline: none;
+}
+
+.picker-item:hover,
+.picker-item:focus {
+  color: var(--accent);
+}
+
+.picker-check {
+  width: 18px;
+  flex: none;
+}
+
+.picker-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-remove {
+  visibility: hidden;
+  background: none;
+  border: none;
+  padding: 0 0 0 8px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.picker-item:hover .picker-remove {
+  visibility: visible;
+}
+
+.picker-remove:hover {
+  color: var(--accent);
+}
+
+.picker-separator {
+  height: 1px;
+  margin: 6px 12px;
+  background: var(--syntax);
+  opacity: 0.5;
+}

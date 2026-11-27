@@ -13,6 +13,7 @@ import {
   writeIndex,
 } from './fs';
 import { loadLastId, loadProjects, saveLastId, saveProjects, type Project } from './store';
+import { createPicker } from './picker';
 import { createTemplate } from './template';
 import { createEditor, replaceContent } from './editor/setup';
 import { FileSync } from './sync';
@@ -63,7 +64,42 @@ async function chooseDirectory() {
   await openProject(project);
 }
 
+/** Passe à un autre projet depuis le sélecteur. */
+async function switchTo(project: Project) {
+  if (project === current) {
+    view?.focus();
+    return;
+  }
+  const granted =
+    (await hasPermission(project.handle)) || (await requestPermission(project.handle));
+  if (granted) await openProject(project);
+  else await resume(project);
+}
+
+/** Retire un projet de la liste, sans toucher au disque. */
+async function removeProject(project: Project) {
+  projects = projects.filter((p) => p !== project);
+  await saveProjects(projects);
+  if (project !== current) {
+    renderPicker();
+    return;
+  }
+  await closeProject();
+  if (projects[0]) await resume(projects[0]);
+  else showChoose();
+}
+
+async function closeProject() {
+  await sync?.flush();
+  sync = null;
+  view?.destroy();
+  view = null;
+  current = null;
+}
+
 async function openProject(project: Project) {
+  // Enregistre d'abord le projet courant.
+  await sync?.flush();
   let text: string | null;
   let cursor = 0;
   try {
@@ -90,6 +126,7 @@ function showEditor(text: string, cursor: number) {
   const container = document.createElement('div');
   container.className = 'editor';
   app.replaceChildren(container);
+  renderPicker();
   view = createEditor(container, text, cursor, () => sync?.schedule());
   const editor = view;
   sync = new FileSync(
@@ -98,6 +135,19 @@ function showEditor(text: string, cursor: number) {
     () => editor.state.doc.toString(),
     (diskText) => replaceContent(editor, diskText),
   );
+}
+
+function renderPicker() {
+  if (!current) return;
+  const picker = createPicker({
+    projects,
+    current,
+    onSelect: switchTo,
+    onRemove: removeProject,
+    onOpenFolder: chooseDirectory,
+  });
+  app.querySelector('.picker')?.remove();
+  app.append(picker);
 }
 
 // Enregistre dès que la page perd le focus ou se ferme.
