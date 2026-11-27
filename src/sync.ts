@@ -3,12 +3,12 @@ import { readIndex, writeConflict, writeIndex } from './fs';
 const DELAY = 500;
 
 /**
- * Garde index.md et l'éditeur synchronisés :
- * enregistre 500 ms après la dernière frappe, recharge les modifications
- * faites par un autre outil, et met de côté la version du disque en cas de conflit.
+ * Keeps index.md and the editor in sync: saves 500 ms after the last
+ * keystroke, reloads changes made by another tool, and sets the disk
+ * version aside when there is a conflict.
  */
 export class FileSync {
-  /** Dernier contenu connu sur le disque. */
+  /** Last known content on disk. */
   private diskText: string;
   private timer: number | undefined;
   private queue: Promise<void> = Promise.resolve();
@@ -27,18 +27,18 @@ export class FileSync {
     this.timer = window.setTimeout(() => this.flush(), DELAY);
   }
 
-  /** Enregistre tout de suite si le texte a changé. */
+  /** Saves right away if the text has changed. */
   flush(): Promise<void> {
     clearTimeout(this.timer);
     return this.enqueue(() => this.save());
   }
 
-  /** Relit index.md et reprend les modifications faites ailleurs. */
+  /** Re-reads index.md and picks up changes made elsewhere. */
   checkDisk(): Promise<void> {
     return this.enqueue(() => this.check());
   }
 
-  // Les accès au disque sont faits l'un après l'autre.
+  // Disk accesses run one after another.
   private enqueue(task: () => Promise<void>): Promise<void> {
     this.queue = this.queue.then(task).catch((e) => console.error(e));
     return this.queue;
@@ -49,7 +49,7 @@ export class FileSync {
     if (text === this.diskText) return;
     const disk = await readIndex(this.dir);
     if (disk !== null && disk !== this.diskText && disk !== text) {
-      // Le fichier a changé sur le disque pendant qu'on éditait : on garde la version locale.
+      // The file changed on disk while editing: keep the local version.
       await writeConflict(this.dir, disk);
     }
     await writeIndex(this.dir, text);
@@ -60,7 +60,7 @@ export class FileSync {
     const disk = await readIndex(this.dir);
     if (disk === null || disk === this.diskText) return;
     if (this.getText() !== this.diskText) {
-      await this.save(); // modification locale en attente : conflit
+      await this.save(); // pending local change: conflict
       return;
     }
     this.diskText = disk;

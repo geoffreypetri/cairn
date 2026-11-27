@@ -1,4 +1,4 @@
-/** Plus petite modification qui transforme `a` en `b` (préfixe et suffixe communs conservés). */
+/** Smallest change that turns `a` into `b` (common prefix and suffix are kept). */
 export function minimalChange(a: string, b: string): { from: number; to: number; insert: string } {
   let start = 0;
   const max = Math.min(a.length, b.length);

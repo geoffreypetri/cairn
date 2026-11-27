@@ -28,7 +28,7 @@ let sync: FileSync | null = null;
 
 async function start() {
   if (!isSupported()) {
-    showMessage('Cairn nécessite Chrome ou Edge sur ordinateur.');
+    showMessage('Cairn requires Chrome or Edge on desktop.');
     return;
   }
   projects = await loadProjects();
@@ -38,13 +38,13 @@ async function start() {
   else showChoose();
 }
 
-/** Rouvre un projet mémorisé, en redemandant la permission si besoin. */
+/** Reopens a stored project, asking for permission again if needed. */
 async function resume(project: Project) {
   if (await hasPermission(project.handle)) {
     await openProject(project);
     return;
   }
-  showLink(`reprendre ${project.name}`, async () => {
+  showLink(`resume ${project.name}`, async () => {
     if (await requestPermission(project.handle)) await openProject(project);
   });
 }
@@ -64,7 +64,7 @@ async function chooseDirectory() {
   await openProject(project);
 }
 
-/** Passe à un autre projet depuis le sélecteur. */
+/** Switches to another project from the picker. */
 async function switchTo(project: Project) {
   if (project === current) {
     view?.focus();
@@ -76,7 +76,7 @@ async function switchTo(project: Project) {
   else await resume(project);
 }
 
-/** Retire un projet de la liste, sans toucher au disque. */
+/** Removes a project from the list, without touching the disk. */
 async function removeProject(project: Project) {
   projects = projects.filter((p) => p !== project);
   await saveProjects(projects);
@@ -98,7 +98,7 @@ async function closeProject() {
 }
 
 async function openProject(project: Project) {
-  // Enregistre d'abord le projet courant.
+  // Save the current project first.
   await sync?.flush();
   let text: string | null;
   let cursor = 0;
@@ -111,7 +111,7 @@ async function openProject(project: Project) {
       cursor = template.cursor;
     }
   } catch {
-    // Dossier introuvable ou illisible : on revient au choix d'un dossier.
+    // Folder missing or unreadable: go back to choosing a folder.
     showChoose();
     return;
   }
@@ -150,7 +150,7 @@ function renderPicker() {
   app.append(picker);
 }
 
-// Enregistre dès que la page perd le focus ou se ferme.
+// Save as soon as the page loses focus or closes.
 window.addEventListener('blur', () => sync?.flush());
 window.addEventListener('pagehide', () => sync?.flush());
 document.addEventListener('visibilitychange', () => {
@@ -158,11 +158,11 @@ document.addEventListener('visibilitychange', () => {
   else sync?.checkDisk();
 });
 
-// Reprend les modifications faites dans un autre outil.
+// Pick up changes made in another tool.
 window.addEventListener('focus', () => sync?.checkDisk());
 
 function showChoose() {
-  showLink('sélectionner un dossier', chooseDirectory);
+  showLink('select a folder', chooseDirectory);
 }
 
 function showLink(label: string, onClick: () => void) {

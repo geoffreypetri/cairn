@@ -1,12 +1,12 @@
 import { syntaxTree } from '@codemirror/language';
 import type { EditorState, TransactionSpec } from '@codemirror/state';
 
-/** `[ ]` devient `[x]`, `[x]` ou `[X]` devient `[ ]`. */
+/** `[ ]` becomes `[x]`; `[x]` or `[X]` becomes `[ ]`. */
 export function toggleMarker(marker: string): string {
   return marker === '[ ]' ? '[x]' : '[ ]';
 }
 
-/** Transaction qui bascule la case à cocher située à `pos`, ou null s'il n'y en a pas. */
+/** Transaction that toggles the checkbox at `pos`, or null if there is none. */
 export function toggleTaskAt(state: EditorState, pos: number): TransactionSpec | null {
   const node = syntaxTree(state).resolveInner(pos, 1);
   if (node.name !== 'TaskMarker') return null;

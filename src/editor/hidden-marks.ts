@@ -7,8 +7,8 @@ export interface Span {
 }
 
 /**
- * Marqueurs de gras et d'italique (`**`, `__`, `*`, `_`) à masquer :
- * ceux des passages que ni le curseur ni la sélection ne touchent.
+ * Bold and italic markers (`**`, `__`, `*`, `_`) to hide:
+ * those of spans that neither the cursor nor the selection touches.
  */
 export function hiddenMarks(state: EditorState, from = 0, to = state.doc.length): Span[] {
   const result: Span[] = [];

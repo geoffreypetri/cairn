@@ -51,7 +51,7 @@ export function createEditor(
   return view;
 }
 
-/** Remplace le contenu de l'éditeur en gardant le curseur à sa place si possible. */
+/** Replaces the editor content, keeping the cursor in place when possible. */
 export function replaceContent(view: EditorView, text: string) {
   view.dispatch({
     changes: minimalChange(view.state.doc.toString(), text),

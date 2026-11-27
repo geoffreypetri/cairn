@@ -1,23 +1,23 @@
 # Cairn
 
-Webapp minimaliste pour suivre des projets. Un projet est un dossier local contenant un fichier `index.md`. Cairn l'ouvre et permet de l'éditer en plein écran, avec un rendu Markdown léger et un enregistrement automatique sur le disque. Le contenu des fichiers n'est jamais stocké dans le navigateur.
+A minimal web app to keep track of projects. A project is a local folder containing an `index.md` file. Cairn opens that file and lets you edit it full screen, with light live Markdown rendering and automatic saving to disk. File contents are never stored in the browser.
 
-## Lancer en local
+## Run locally
 
 ```bash
 npm install
-npm run dev      # serveur de développement
-npm test         # tests Vitest
-npm run build    # build de production dans dist/
-npm run preview  # sert le build (service worker compris)
+npm run dev      # development server
+npm test         # Vitest tests
+npm run build    # production build in dist/
+npm run preview  # serves the build (service worker included)
 ```
 
-Les icônes PNG sont générées à partir des SVG de `public/icons/` avec `node scripts/icons.mjs`, qui nécessite Playwright.
+The PNG icons are generated from the SVGs in `public/icons/` with `node scripts/icons.mjs`, which requires Playwright.
 
-## Déployer
+## Deploy
 
-Le workflow `.github/workflows/deploy.yml` lance les tests, construit l'appli et la publie sur GitHub Pages à chaque push sur `main`. Dans les réglages du dépôt, *Settings → Pages → Source* doit être réglé sur **GitHub Actions**.
+The `.github/workflows/deploy.yml` workflow runs the tests, builds the app and publishes it to GitHub Pages on every push to `main`. In the repository settings, *Settings → Pages → Source* must be set to **GitHub Actions**.
 
-## Navigateurs compatibles
+## Supported browsers
 
-Chrome et Edge sur ordinateur, qui proposent la File System Access API (`showDirectoryPicker`). Les autres navigateurs affichent un message d'incompatibilité.
+Chrome and Edge on desktop, which provide the File System Access API (`showDirectoryPicker`). Other browsers show an unsupported-browser message.

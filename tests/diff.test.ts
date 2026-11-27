@@ -7,11 +7,11 @@ function apply(a: string, b: string) {
 }
 
 describe('minimalChange', () => {
-  it('ne remplace que la partie modifiée', () => {
+  it('only replaces the changed part', () => {
     expect(minimalChange('abcdef', 'abXYef')).toEqual({ from: 2, to: 4, insert: 'XY' });
   });
 
-  it('transforme toujours a en b', () => {
+  it('always turns a into b', () => {
     const cases = [['', 'x'], ['x', ''], ['aaa', 'aa'], ['aa', 'aaa'], ['abc', 'abc'], ['ab', 'ba']];
     for (const [a, b] of cases) expect(apply(a, b)).toBe(b);
   });

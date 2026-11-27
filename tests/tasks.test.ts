@@ -17,7 +17,7 @@ function toggle(doc: string, pos: number): string | null {
 }
 
 describe('toggleMarker', () => {
-  it('coche et décoche', () => {
+  it('checks and unchecks', () => {
     expect(toggleMarker('[ ]')).toBe('[x]');
     expect(toggleMarker('[x]')).toBe('[ ]');
     expect(toggleMarker('[X]')).toBe('[ ]');
@@ -25,20 +25,20 @@ describe('toggleMarker', () => {
 });
 
 describe('toggleTaskAt', () => {
-  it('coche une tâche', () => {
-    expect(toggle('- [ ] acheter du pain\n', 3)).toBe('- [x] acheter du pain\n');
+  it('checks a task', () => {
+    expect(toggle('- [ ] buy bread\n', 3)).toBe('- [x] buy bread\n');
   });
 
-  it('décoche une tâche', () => {
-    expect(toggle('- [x] fait\n', 3)).toBe('- [ ] fait\n');
+  it('unchecks a task', () => {
+    expect(toggle('- [x] done\n', 3)).toBe('- [ ] done\n');
   });
 
-  it('ne touche qu’à la tâche visée', () => {
-    expect(toggle('- [ ] un\n- [ ] deux\n', 12)).toBe('- [ ] un\n- [x] deux\n');
+  it('only touches the targeted task', () => {
+    expect(toggle('- [ ] one\n- [ ] two\n', 12)).toBe('- [ ] one\n- [x] two\n');
   });
 
-  it('ignore une position hors case', () => {
-    expect(toggle('- [ ] un\n', 7)).toBeNull();
-    expect(toggle('texte [ ] libre\n', 7)).toBeNull();
+  it('ignores a position outside a checkbox', () => {
+    expect(toggle('- [ ] one\n', 7)).toBeNull();
+    expect(toggle('plain [ ] text\n', 7)).toBeNull();
   });
 });

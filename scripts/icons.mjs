@@ -1,10 +1,10 @@
-// Exporte les icônes SVG en PNG. À lancer une fois après avoir modifié une icône :
+// Exports the SVG icons to PNG. Run once after changing an icon:
 //   node scripts/icons.mjs
-// Nécessite Playwright avec Chromium (npx playwright install chromium).
+// Requires Playwright with Chromium (npx playwright install chromium).
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 
-// require() pour trouver aussi un Playwright installé globalement.
+// require() so a globally installed Playwright is found too.
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const exports = [

@@ -11,7 +11,7 @@ export interface PickerOptions {
 const chevron =
   '<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 
-/** Sélecteur de projet en haut à gauche : nom du projet courant et menu. */
+/** Project picker in the top-left corner: current project name and menu. */
 export function createPicker(options: PickerOptions): HTMLElement {
   const root = document.createElement('div');
   root.className = 'picker';
@@ -55,7 +55,7 @@ export function createPicker(options: PickerOptions): HTMLElement {
     const remove = document.createElement('button');
     remove.className = 'picker-remove';
     remove.tabIndex = -1;
-    remove.setAttribute('aria-label', `retirer ${project.name}`);
+    remove.setAttribute('aria-label', `remove ${project.name}`);
     remove.textContent = '×';
     remove.addEventListener('click', (event) => {
       event.stopPropagation();
@@ -68,7 +68,7 @@ export function createPicker(options: PickerOptions): HTMLElement {
   separator.className = 'picker-separator';
   separator.setAttribute('role', 'separator');
   menu.append(separator);
-  addItem('ouvrir un dossier…', options.onOpenFolder);
+  addItem('open a folder…', options.onOpenFolder);
 
   const onOutside = (event: MouseEvent) => {
     if (!root.contains(event.target as Node)) close(false);

@@ -5,15 +5,15 @@ export default defineConfig({
   base: './',
   plugins: [
     VitePWA({
-      // Le nouveau service worker s'installe en arrière-plan ;
-      // la nouvelle version s'applique au rechargement suivant, sans dialogue.
+      // The new service worker installs in the background;
+      // the new version applies on the next reload, without any dialog.
       registerType: 'autoUpdate',
       injectRegister: 'script',
       includeAssets: ['icons/icon.svg'],
       manifest: {
         name: 'Cairn',
         short_name: 'Cairn',
-        lang: 'fr',
+        lang: 'en',
         start_url: './',
         scope: './',
         display: 'standalone',

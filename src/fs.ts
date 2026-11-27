@@ -9,7 +9,7 @@ export async function pickDirectory(): Promise<FileSystemDirectoryHandle | null>
   try {
     return await window.showDirectoryPicker(MODE);
   } catch {
-    return null; // sélection annulée
+    return null; // picker cancelled
   }
 }
 
@@ -21,7 +21,7 @@ export async function requestPermission(dir: FileSystemDirectoryHandle): Promise
   return (await dir.requestPermission(MODE)) === 'granted';
 }
 
-/** Contenu de index.md, ou null s'il n'existe pas. */
+/** Content of index.md, or null if it does not exist. */
 export async function readIndex(dir: FileSystemDirectoryHandle): Promise<string | null> {
   try {
     const handle = await dir.getFileHandle(INDEX);
@@ -43,7 +43,7 @@ export async function writeConflict(dir: FileSystemDirectoryHandle, text: string
 export function conflictFileName(date: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');
   const day = `${date.getFullYear()}${p(date.getMonth() + 1)}${p(date.getDate())}`;
-  return `index.conflit-${day}-${p(date.getHours())}${p(date.getMinutes())}.md`;
+  return `index.conflict-${day}-${p(date.getHours())}${p(date.getMinutes())}.md`;
 }
 
 async function writeFile(dir: FileSystemDirectoryHandle, name: string, text: string) {

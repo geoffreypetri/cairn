@@ -4,7 +4,7 @@ import { EditorSelection, EditorState } from '@codemirror/state';
 import { describe, expect, it } from 'vitest';
 import { hiddenMarks } from '../src/editor/hidden-marks';
 
-/** Texte visible quand les marqueurs masqués sont retirés. */
+/** Visible text once hidden markers are removed. */
 function visible(doc: string, anchor: number, head = anchor): string {
   const state = EditorState.create({
     doc,
@@ -21,47 +21,47 @@ function visible(doc: string, anchor: number, head = anchor): string {
   return out + doc.slice(pos);
 }
 
-const doc = 'un **gras** et _italique_ fin';
+const doc = 'an **bold** or _emphasis_ end';
 //           0123456789012345678901234567
 
 describe('hiddenMarks', () => {
-  it('masque tous les marqueurs quand le curseur est ailleurs', () => {
-    expect(visible(doc, 0)).toBe('un gras et italique fin');
+  it('hides every marker when the cursor is elsewhere', () => {
+    expect(visible(doc, 0)).toBe('an bold or emphasis end');
   });
 
-  it('montre les marqueurs du mot où se trouve le curseur', () => {
-    expect(visible(doc, 6)).toBe('un **gras** et italique fin');
-    expect(visible(doc, 18)).toBe('un gras et _italique_ fin');
+  it('shows the markers of the span under the cursor', () => {
+    expect(visible(doc, 6)).toBe('an **bold** or emphasis end');
+    expect(visible(doc, 18)).toBe('an bold or _emphasis_ end');
   });
 
-  it('montre les marqueurs quand le curseur touche le bord du passage', () => {
-    expect(visible(doc, 3)).toBe('un **gras** et italique fin');
-    expect(visible(doc, 11)).toBe('un **gras** et italique fin');
-    expect(visible(doc, 15)).toBe('un gras et _italique_ fin');
+  it('shows the markers when the cursor touches the span edge', () => {
+    expect(visible(doc, 3)).toBe('an **bold** or emphasis end');
+    expect(visible(doc, 11)).toBe('an **bold** or emphasis end');
+    expect(visible(doc, 15)).toBe('an bold or _emphasis_ end');
   });
 
-  it('remasque dès que le curseur sort du passage', () => {
-    expect(visible(doc, 12)).toBe('un gras et italique fin');
-    expect(visible(doc, 2)).toBe('un gras et italique fin');
+  it('hides them again once the cursor leaves the span', () => {
+    expect(visible(doc, 12)).toBe('an bold or emphasis end');
+    expect(visible(doc, 2)).toBe('an bold or emphasis end');
   });
 
-  it('montre les marqueurs touchés par une sélection', () => {
+  it('shows the markers touched by a selection', () => {
     expect(visible(doc, 0, 20)).toBe(doc);
   });
 
-  it('gère __ et * ', () => {
+  it('handles __ and *', () => {
     expect(visible('a __b__ *c* d', 0)).toBe('a b c d');
     expect(visible('a __b__ *c* d', 4)).toBe('a __b__ c d');
   });
 
-  it('traite séparément un italique imbriqué dans un gras', () => {
+  it('treats italic nested in bold separately', () => {
     const nested = 'x **a _b_ c** y';
     expect(visible(nested, 0)).toBe('x a b c y');
     expect(visible(nested, 4)).toBe('x **a b c** y');
     expect(visible(nested, 7)).toBe('x **a _b_ c** y');
   });
 
-  it('ne touche pas aux puces de liste', () => {
+  it('leaves list bullets alone', () => {
     expect(visible('* item\n', 7)).toBe('* item\n');
   });
 });
