@@ -44,6 +44,11 @@ body {
   height: 100%;
 }
 
+.cm-scroller {
+  scrollbar-width: thin;
+  scrollbar-color: var(--syntax) transparent;
+}
+
 a,
 button {
   font: inherit;
@@ -87,8 +92,8 @@ button {
 .picker-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  background: none;
+  gap: 4px;
+  background: var(--bg);
   border: none;
   padding: 0;
   cursor: pointer;
