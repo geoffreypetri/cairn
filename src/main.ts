@@ -14,7 +14,7 @@ import {
 } from './fs';
 import { loadLastId, loadProjects, saveLastId, saveProjects, type Project } from './store';
 import { createTemplate } from './template';
-import { createEditor } from './editor/setup';
+import { createEditor, replaceContent } from './editor/setup';
 import { FileSync } from './sync';
 import type { EditorView } from '@codemirror/view';
 
@@ -92,7 +92,12 @@ function showEditor(text: string, cursor: number) {
   app.replaceChildren(container);
   view = createEditor(container, text, cursor, () => sync?.schedule());
   const editor = view;
-  sync = new FileSync(project.handle, text, () => editor.state.doc.toString());
+  sync = new FileSync(
+    project.handle,
+    text,
+    () => editor.state.doc.toString(),
+    (diskText) => replaceContent(editor, diskText),
+  );
 }
 
 // Enregistre dès que la page perd le focus ou se ferme.
@@ -100,7 +105,11 @@ window.addEventListener('blur', () => sync?.flush());
 window.addEventListener('pagehide', () => sync?.flush());
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') sync?.flush();
+  else sync?.checkDisk();
 });
+
+// Reprend les modifications faites dans un autre outil.
+window.addEventListener('focus', () => sync?.checkDisk());
 
 function showChoose() {
   showLink('sélectionner un dossier', chooseDirectory);

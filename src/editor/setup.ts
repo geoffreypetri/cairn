@@ -1,7 +1,8 @@
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
-import { EditorState } from '@codemirror/state';
+import { EditorState, Transaction } from '@codemirror/state';
 import { drawSelection, EditorView, keymap } from '@codemirror/view';
+import { minimalChange } from '../diff';
 import { live } from './live';
 
 const theme = EditorView.theme({
@@ -48,4 +49,12 @@ export function createEditor(
   });
   view.focus();
   return view;
+}
+
+/** Remplace le contenu de l'éditeur en gardant le curseur à sa place si possible. */
+export function replaceContent(view: EditorView, text: string) {
+  view.dispatch({
+    changes: minimalChange(view.state.doc.toString(), text),
+    annotations: Transaction.addToHistory.of(false),
+  });
 }
