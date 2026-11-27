@@ -3,6 +3,7 @@ import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { EditorState, Transaction } from '@codemirror/state';
 import { drawSelection, EditorView, keymap } from '@codemirror/view';
 import { minimalChange } from '../diff';
+import { listKeymap } from './lists';
 import { live } from './live';
 
 const theme = EditorView.theme({
@@ -37,6 +38,7 @@ export function createEditor(
         history(),
         drawSelection(),
         keymap.of([...defaultKeymap, ...historyKeymap]),
+        listKeymap,
         markdown({ base: markdownLanguage }),
         live,
         EditorView.lineWrapping,
