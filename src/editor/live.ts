@@ -7,6 +7,7 @@ import {
   type DecorationSet,
   type ViewUpdate,
 } from '@codemirror/view';
+import { hiddenMarks } from './hidden-marks';
 import { toggleTaskAt } from './tasks';
 
 const syntax = Decoration.mark({ class: 'cm-md-syntax' });
@@ -33,6 +34,7 @@ const syntaxNodes = new Set([
 ]);
 const taskMarker = Decoration.mark({ class: 'cm-md-syntax cm-md-task' });
 const taskDone = Decoration.mark({ class: 'cm-md-done' });
+const hidden = Decoration.replace({});
 
 function build(view: EditorView): DecorationSet {
   const ranges: Range<Decoration>[] = [];
@@ -53,6 +55,7 @@ function build(view: EditorView): DecorationSet {
         }
       },
     });
+    for (const mark of hiddenMarks(state, from, to)) ranges.push(hidden.range(mark.from, mark.to));
   }
   return Decoration.set(ranges, true);
 }
@@ -64,7 +67,7 @@ const decorations = ViewPlugin.fromClass(
       this.decorations = build(view);
     }
     update(update: ViewUpdate) {
-      if (update.docChanged || update.viewportChanged || syntaxTree(update.startState) !== syntaxTree(update.state))
+      if (update.docChanged || update.selectionSet || update.viewportChanged || syntaxTree(update.startState) !== syntaxTree(update.state))
         this.decorations = build(update.view);
     }
   },
